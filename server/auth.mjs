@@ -9,7 +9,8 @@ export const LOCKOUT_MS = 15 * 60 * 1000;
 const IP_GLOBAL_MAX_ATTEMPTS = 20;
 
 const attemptStore = new Map();
-let warnedDevFallback = false;
+const revokedTokens = new Map();
+let cachedDevUser = null;
 
 export function hashPassword(password) {
   if (typeof password !== 'string' || password.length < 8) {
@@ -47,6 +48,7 @@ export function verifyPassword(password, storedHash) {
 export function signSessionToken(user, secret, ttlSeconds) {
   const now = Math.floor(Date.now() / 1000);
   const payload = {
+    jti: crypto.randomBytes(12).toString('hex'),
     u: user.username,
     r: user.role || 'admin',
     iat: now,
@@ -55,6 +57,15 @@ export function signSessionToken(user, secret, ttlSeconds) {
   const encodedPayload = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
   const sig = crypto.createHmac('sha256', secret).update(encodedPayload).digest('base64url');
   return `${encodedPayload}.${sig}`;
+}
+
+function pruneRevokedTokens(nowSec) {
+  if (revokedTokens.size === 0) return;
+  for (const [jti, exp] of revokedTokens.entries()) {
+    if (exp <= nowSec) {
+      revokedTokens.delete(jti);
+    }
+  }
 }
 
 export function verifySessionToken(token, secret) {
@@ -81,9 +92,41 @@ export function verifySessionToken(token, secret) {
     if (!payload || typeof payload.u !== 'string' || typeof payload.exp !== 'number' || payload.exp <= now) {
       return null;
     }
+    pruneRevokedTokens(now);
+    if (typeof payload.jti === 'string' && revokedTokens.has(payload.jti)) {
+      return null;
+    }
     return { username: payload.u, role: typeof payload.r === 'string' ? payload.r : 'admin' };
   } catch {
     return null;
+  }
+}
+
+export function revokeSessionToken(token, secret) {
+  if (typeof token !== 'string' || typeof secret !== 'string' || !secret) {
+    return;
+  }
+  const dotIdx = token.indexOf('.');
+  if (dotIdx <= 0) return;
+  try {
+    const encodedPayload = token.slice(0, dotIdx);
+    const providedSig = token.slice(dotIdx + 1);
+    const expectedSig = crypto.createHmac('sha256', secret).update(encodedPayload).digest();
+    const providedBuf = Buffer.from(providedSig, 'base64url');
+    if (expectedSig.length !== providedBuf.length || !crypto.timingSafeEqual(expectedSig, providedBuf)) {
+      return;
+    }
+    const payload = JSON.parse(Buffer.from(encodedPayload, 'base64url').toString('utf8'));
+    const now = Math.floor(Date.now() / 1000);
+    if (payload && typeof payload.jti === 'string' && typeof payload.exp === 'number' && payload.exp > now) {
+      pruneRevokedTokens(now);
+      if (revokedTokens.size > 10000) {
+        revokedTokens.clear();
+      }
+      revokedTokens.set(payload.jti, payload.exp);
+    }
+  } catch {
+    // Ignore malformed token on logout
   }
 }
 
@@ -136,18 +179,19 @@ export function loadConfiguredUsers() {
   }
 
   if (users.length === 0 && process.env.NODE_ENV !== 'production' && !process.env.RENDER) {
-    if (!warnedDevFallback) {
-      warnedDevFallback = true;
+    if (!cachedDevUser) {
+      const generatedPass = crypto.randomBytes(9).toString('base64url');
+      cachedDevUser = {
+        username: 'admin',
+        displayName: 'admin',
+        passwordHash: hashPassword(generatedPass),
+        role: 'admin',
+      };
       console.warn(
-        '[auth] No ADMIN_PASSWORD_HASH or AUTH_USERS set. Using DEV-ONLY fallback account (admin / Admin@12345). Never use this in production.'
+        `[auth] No ADMIN_PASSWORD_HASH or AUTH_USERS set. Generated one-time DEV-ONLY login -> username: admin | password: ${generatedPass}`
       );
     }
-    users.push({
-      username: 'admin',
-      displayName: 'admin',
-      passwordHash: hashPassword('Admin@12345'),
-      role: 'admin',
-    });
+    users.push(cachedDevUser);
   }
 
   return users;

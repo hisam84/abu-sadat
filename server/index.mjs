@@ -10,6 +10,7 @@ import {
   getSessionSecret,
   loadConfiguredUsers,
   recordFailedAttempt,
+  revokeSessionToken,
   signSessionToken,
   verifyPassword,
   verifySessionToken,
@@ -30,7 +31,20 @@ app.set('trust proxy', 1);
 
 app.use(
   helmet({
-    contentSecurityPolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+        imgSrc: ["'self'", 'data:', 'blob:'],
+        connectSrc: ["'self'", 'data:', 'blob:'],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        frameAncestors: ["'self'"],
+        formAction: ["'self'"],
+      },
+    },
     crossOriginEmbedderPolicy: false,
   })
 );
@@ -127,7 +141,11 @@ app.post('/api/auth/login', (req, res) => {
   });
 });
 
-app.post('/api/auth/logout', (_req, res) => {
+app.post('/api/auth/logout', (req, res) => {
+  const secret = getSessionSecret();
+  if (secret) {
+    revokeSessionToken(req.cookies?.[COOKIE_NAME], secret);
+  }
   res.clearCookie(COOKIE_NAME, getCookieOptions());
   res.json({ ok: true });
 });
