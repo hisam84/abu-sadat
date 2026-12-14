@@ -173,7 +173,7 @@ export function App() {
         </aside>
       </main>
 
-      <footer className="border-t border-slate-200/80 bg-white/80 px-4 py-2.5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400">
+      <footer className="border-t border-slate-200/80 bg-white/80 px-4 pt-3 pb-[84px] text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400 lg:py-2.5">
         Developed by:{' '}
         <a
           href="https://hisam.beepsystems.com.bd/"

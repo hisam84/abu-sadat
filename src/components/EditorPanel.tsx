@@ -87,7 +87,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
       </div>
 
       {/* Tab Body */}
-      <div className="flex-1 overflow-y-auto p-4 pb-24 sm:p-5 lg:pb-5">
+      <div className="flex-1 overflow-y-auto p-4 pb-6 sm:p-5 lg:pb-5">
         {activeTab === 'templates' && (
           <TemplatePicker selectedId={state.templateId} onSelect={onSelectTemplate} />
         )}
