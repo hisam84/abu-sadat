@@ -64,8 +64,8 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
 
   return (
     <div className="flex h-full flex-col bg-white dark:bg-slate-900">
-      {/* Tab Bar */}
-      <div className="grid grid-cols-4 border-b border-slate-200 bg-slate-50/70 p-1.5 dark:border-slate-800 dark:bg-slate-900">
+      {/* Tab Bar: sticky bottom on mobile, top of inspector on desktop */}
+      <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-slate-200/90 bg-white/95 p-1.5 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] lg:static lg:inset-auto lg:z-auto lg:border-b lg:border-t-0 lg:bg-slate-50/70 lg:pb-1.5 lg:shadow-none lg:backdrop-blur-none lg:dark:bg-slate-900">
         {TABS.map((t) => {
           const active = activeTab === t.id;
           return (
@@ -87,7 +87,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
       </div>
 
       {/* Tab Body */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+      <div className="flex-1 overflow-y-auto p-4 pb-24 sm:p-5 lg:pb-5">
         {activeTab === 'templates' && (
           <TemplatePicker selectedId={state.templateId} onSelect={onSelectTemplate} />
         )}
