@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Moon, RotateCcw, Sun } from 'lucide-react';
+import { Download, LogOut, Moon, RotateCcw, Sun } from 'lucide-react';
 import { ASPECT_RATIOS } from '../data/templates';
 import { AspectRatio } from '../types/photocard';
 
@@ -11,6 +11,8 @@ interface HeaderBarProps {
   onReset: () => void;
   onQuickDownload: () => void;
   exporting: boolean;
+  username?: string;
+  onLogout?: () => void;
 }
 
 export const HeaderBar: React.FC<HeaderBarProps> = ({
@@ -21,6 +23,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   onReset,
   onQuickDownload,
   exporting,
+  username,
+  onLogout,
 }) => {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
@@ -95,6 +99,18 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             <span className="hidden sm:inline">{exporting ? 'Exporting...' : 'Download PNG'}</span>
             <span className="sm:hidden">{exporting ? '...' : 'PNG'}</span>
           </button>
+
+          {onLogout && (
+            <button
+              type="button"
+              onClick={onLogout}
+              title={username ? `Sign out (${username})` : 'Sign out'}
+              aria-label="Sign out"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-red-900/60 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          )}
         </div>
       </div>
     </header>

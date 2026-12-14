@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { EditorPanel, EditorTab } from './components/EditorPanel';
 import { HeaderBar } from './components/HeaderBar';
+import { LoginGate } from './components/LoginGate';
 import { PhotocardSvg } from './components/PhotocardSvg';
 import { ASPECT_RATIOS, createInitialState, getTemplateMeta } from './data/templates';
 import { AspectRatio, PhotocardState, TemplateId } from './types/photocard';
+import { AuthUser, fetchCurrentUser, logoutSession } from './utils/auth';
 import { exportPhotocard } from './utils/exportCard';
 
 const STORAGE_KEY = 'photocard_studio_v3';
@@ -32,7 +34,22 @@ export function App() {
 
   const [activeTab, setActiveTab] = useState<EditorTab>('templates');
   const [exporting, setExporting] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authChecking, setAuthChecking] = useState(true);
   const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchCurrentUser().then((user) => {
+      if (active) {
+        setAuthUser(user);
+        setAuthChecking(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
@@ -83,6 +100,30 @@ export function App() {
     }
   };
 
+  const handleLogout = async () => {
+    await logoutSession();
+    setAuthUser(null);
+  };
+
+  if (authChecking) {
+    return (
+      <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-slate-50 text-slate-600 dark:bg-slate-950 dark:text-slate-300">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-600/25 border-t-blue-600 dark:border-sky-400/25 dark:border-t-sky-400" />
+        <p className="mt-3 text-xs font-medium">Checking session...</p>
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <LoginGate
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+        onLoginSuccess={(user) => setAuthUser(user)}
+      />
+    );
+  }
+
   const ratioDims = ASPECT_RATIOS[state.aspectRatio];
 
   return (
@@ -95,6 +136,8 @@ export function App() {
         onReset={handleReset}
         onQuickDownload={() => handleExport('png')}
         exporting={exporting}
+        username={authUser.username}
+        onLogout={handleLogout}
       />
 
       <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col lg:grid lg:grid-cols-[1fr_420px]">
