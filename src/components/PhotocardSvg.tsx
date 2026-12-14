@@ -289,7 +289,7 @@ export const PhotocardSvg: React.FC<PhotocardSvgProps> = ({ state, svgRef, class
       case 'sports_score': {
         const photoH = Math.round(H * 0.58);
         const sbY = photoH - 60;
-        const headY = sbY + (isWide ? 140 : 190);
+        const headY = sbY + (isWide ? 152 : 216);
         const lineH = isWide ? 54 : 64;
         return (
           <>
