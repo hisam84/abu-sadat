@@ -155,7 +155,7 @@ app.use('/api', (_req, res) => {
 });
 
 if (fs.existsSync(path.join(distDir, 'index.html'))) {
-  app.use(express.static(distDir, { index: false }));
+  app.use(express.static(distDir, { index: false, redirect: false }));
   app.get('/{*splat}', (_req, res) => {
     res.sendFile(path.join(distDir, 'index.html'));
   });

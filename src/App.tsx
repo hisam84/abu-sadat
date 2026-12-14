@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { EditorPanel, EditorTab } from './components/EditorPanel';
+import { GuidePage } from './components/GuidePage';
 import { HeaderBar } from './components/HeaderBar';
 import { LoginGate } from './components/LoginGate';
 import { PhotocardSvg } from './components/PhotocardSvg';
@@ -36,7 +37,21 @@ export function App() {
   const [exporting, setExporting] = useState(false);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [authChecking, setAuthChecking] = useState(true);
+  const [currentPath, setCurrentPath] = useState<string>(() => window.location.pathname);
   const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    const onPopState = () => setCurrentPath(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateTo = (path: string) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+      setCurrentPath(path);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -124,6 +139,18 @@ export function App() {
     );
   }
 
+  if (currentPath.replace(/\/+$/, '') === '/guide') {
+    return (
+      <GuidePage
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+        onBackToStudio={() => navigateTo('/')}
+        onLogout={handleLogout}
+        username={authUser.username}
+      />
+    );
+  }
+
   const ratioDims = ASPECT_RATIOS[state.aspectRatio];
 
   return (
@@ -174,15 +201,28 @@ export function App() {
       </main>
 
       <footer className="border-t border-slate-200/80 bg-white/80 px-4 pt-3 pb-[84px] text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400 lg:py-2.5">
-        Developed by:{' '}
         <a
-          href="https://hisam.beepsystems.com.bd/"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/guide"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateTo('/guide');
+          }}
           className="font-semibold text-blue-600 transition hover:underline dark:text-sky-400"
         >
-          Hisam Uddin
+          Guide
         </a>
+        <span className="mx-2 text-slate-300 dark:text-slate-700">·</span>
+        <span>
+          Developed by:{' '}
+          <a
+            href="https://hisam.beepsystems.com.bd/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-blue-600 transition hover:underline dark:text-sky-400"
+          >
+            Hisam Uddin
+          </a>
+        </span>
       </footer>
     </div>
   );
