@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 864 1080" width="1080" height="1350">
+  <defs>
+    
+    <linearGradient id="spotGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="ballGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    
+  </defs>
+  
+    <rect y="0" width="864" height="90" fill="#0f1f3d"/><rect y="90" width="864" height="90" fill="#132952"/><rect y="180" width="864" height="90" fill="#0f1f3d"/><rect y="270" width="864" height="90" fill="#132952"/><rect y="360" width="864" height="90" fill="#0f1f3d"/><rect y="450" width="864" height="90" fill="#132952"/><rect y="540" width="864" height="90" fill="#0f1f3d"/><rect y="630" width="864" height="90" fill="#132952"/><rect y="720" width="864" height="90" fill="#0f1f3d"/><rect y="810" width="864" height="90" fill="#132952"/><rect y="900" width="864" height="90" fill="#0f1f3d"/><rect y="990" width="864" height="90" fill="#132952"/>
+    <polygon points="392,225 472,225 580,996 284,996" fill="url(#spotGrad)"/>
+    <rect x="280" y="38" width="304" height="98" rx="18" fill="#ffffff"/>
+    <text x="432" y="100" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="38" fill="#0f172a">আপনার নিউজ</text>
+    <circle cx="744" cy="136" r="90" fill="url(#ballGrad)"/>
+    <path d="M 734,52 Q 716,136 734,220 M 754,52 Q 736,136 754,220" stroke="#ffffff" stroke-width="3" stroke-dasharray="7,6" fill="none" opacity="0.85"/>
+    <rect x="356" y="176" width="152" height="48" rx="24" fill="#06b6d4"/>
+    <text x="432" y="209" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="27" fill="#04121f">খেলা</text>
+    <text x="432" y="486" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="64" fill="#ffffff">এক ক্লিকেই তৈরি হবে</text>
+    <text x="432" y="570" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="64" fill="#ffffff">আপনার মিডিয়ার</text>
+    <text x="432" y="656" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="64" fill="#38bdf8">প্রফেশনাল নিউজ কার্ড</text>
+    <text x="432" y="944" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="600" font-size="24" fill="#e2e8f0">৩১ অক্টোবর ২০২৬  |  ১০:০১ PM  |  বিস্তারিত কমেন্টে</text>
+    <rect y="996" width="864" height="84" fill="#081124"/>
+    
+    <g>
+    <circle cx="240" cy="1038" r="11.5" fill="#ffffff"/>
+    <text x="240" y="1042.8" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="15.5" fill="#081124">f</text>
+  </g>
+    <text x="258" y="1045" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="23" fill="#ffffff">@AbuSadat23</text>
+    <line x1="418" y1="1025" x2="418" y2="1051" stroke="#ffffff" stroke-width="1.5" opacity="0.45"/>
+    <g>
+    <rect x="433.0" y="1029.0" width="26.0" height="18.0" rx="5.0" fill="#ffffff"/>
+    <polygon points="442.4,1033.3 451.7,1038.0 442.4,1042.7" fill="#081124"/>
+  </g>
+    <text x="468" y="1045" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="23" fill="#ffffff">@AbuSadat23</text>
+    
+    
+</svg>

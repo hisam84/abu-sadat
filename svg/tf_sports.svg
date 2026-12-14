@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 864 1080" width="1080" height="1350">
+  <defs>
+    
+    <linearGradient id="tfGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="62%" stop-color="#0d9488"/>
+      <stop offset="88%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    
+  </defs>
+  
+    <rect width="864" height="1080" fill="#ffffff"/>
+    <rect width="864" height="620" fill="url(#tfGrad)"/>
+    <g opacity="0.12">
+      <g transform="translate(110,450) scale(2.7)"><g transform="translate(0,0)">
+    <g transform="rotate(-40)" fill="#ffffff">
+      <rect x="-3.2" y="-34" width="6.4" height="17" rx="2.5"/>
+      <rect x="-4.5" y="-35.5" width="9" height="3.2" rx="1.5"/>
+      <path d="M -3.2,-17 L -9.5,-10 L -9.5,24 Q -9.5,29 0,29 Q 9.5,29 9.5,24 L 9.5,-10 L 3.2,-17 Z"/>
+      <line x1="0" y1="-12" x2="0" y2="25" stroke="#ffffff" stroke-width="1.6" opacity="0.45"/>
+    </g>
+    <circle cx="17" cy="14" r="9.5" fill="#ffffff"/>
+    <path d="M 11.5,8.5 Q 17,14 22.5,19.5" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="2.5,2" fill="none"/>
+  </g></g>
+      <circle cx="770" cy="400" r="140" fill="none" stroke="#ffffff" stroke-width="10"/>
+    </g>
+    <rect x="6" y="6" width="852" height="1068" fill="none" stroke="#0d9488" stroke-width="12"/>
+    <circle cx="432" cy="182" r="60" fill="#ffffff"/>
+    <g transform="translate(432,182)">
+    <circle cx="0" cy="0" r="46" fill="#ffffff" stroke="#0f172a" stroke-width="5.5"/>
+    <polygon points="0,-19.3 18.4,-6.0 11.5,15.6 -11.5,15.6 -18.4,-6.0" fill="#0f172a"/>
+    <g stroke="#0f172a" stroke-width="4.1">
+      <line x1="0" y1="-19.3" x2="0" y2="-40.5"/>
+      <line x1="18.4" y1="-6.0" x2="38.6" y2="-12.9"/>
+      <line x1="11.5" y1="15.6" x2="24.8" y2="34.0"/>
+      <line x1="-11.5" y1="15.6" x2="-24.8" y2="34.0"/>
+      <line x1="-18.4" y1="-6.0" x2="-38.6" y2="-12.9"/>
+    </g>
+  </g>
+    <text x="432" y="328" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="80" fill="#ffffff">খেলা</text>
+    <rect x="302" y="484" width="260" height="50" rx="25" fill="#0d9488"/>
+    <text x="432" y="518" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="700" font-size="25" fill="#ffffff">বিস্তারিত কমেন্টে</text>
+    <text x="432" y="645" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="52" fill="#111827">এক ক্লিকেই তৈরি হবে</text>
+    <text x="432" y="720" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="52" fill="#111827">আপনার মিডিয়ার</text>
+    <text x="432" y="796" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="52" fill="#0d9488">প্রফেশনাল নিউজ কার্ড</text>
+    <text x="432" y="936" text-anchor="middle" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="800" font-size="36" fill="#111827">আপনার নিউজ</text>
+    <line x1="60" y1="972" x2="804" y2="972" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="44" y="1028" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif" font-weight="600" font-size="22" fill="#334155">৩১ অক্টোবর ২০২৬</text>
+    
+    <g>
+    <circle cx="430" cy="1020" r="11.5" fill="#0f766e"/>
+    <text x="430" y="1024.8" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="15.5" fill="#ffffff">f</text>
+  </g>
+    <text x="448" y="1027" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="21" fill="#0f172a">@AbuSadat23</text>
+    <line x1="608" y1="1007" x2="608" y2="1033" stroke="#0f172a" stroke-width="1.5" opacity="0.45"/>
+    <g>
+    <rect x="623.0" y="1011.0" width="26.0" height="18.0" rx="5.0" fill="#0f766e"/>
+    <polygon points="632.4,1015.3 641.7,1020.0 632.4,1024.7" fill="#ffffff"/>
+  </g>
+    <text x="658" y="1027" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="21" fill="#0f172a">@AbuSadat23</text>
+    
+    
+</svg>

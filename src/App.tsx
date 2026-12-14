@@ -1,0 +1,136 @@
+import { useEffect, useRef, useState } from 'react';
+import { EditorPanel, EditorTab } from './components/EditorPanel';
+import { HeaderBar } from './components/HeaderBar';
+import { PhotocardSvg } from './components/PhotocardSvg';
+import { ASPECT_RATIOS, createInitialState, getTemplateMeta } from './data/templates';
+import { AspectRatio, PhotocardState, TemplateId } from './types/photocard';
+import { exportPhotocard } from './utils/exportCard';
+
+const STORAGE_KEY = 'photocard_studio_v3';
+
+export function App() {
+  const [state, setState] = useState<PhotocardState>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as Partial<PhotocardState>;
+        return { ...createInitialState(parsed.templateId ?? 'ct_breaking'), ...parsed };
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return createInitialState('ct_breaking');
+  });
+
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('photocard_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  const [activeTab, setActiveTab] = useState<EditorTab>('templates');
+  const [exporting, setExporting] = useState(false);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    try {
+      localStorage.setItem('photocard_theme', darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore
+    }
+  }, [darkMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore quota errors on large custom photos
+    }
+  }, [state]);
+
+  const handleUpdate = (patch: Partial<PhotocardState>) => {
+    setState((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleSelectTemplate = (id: TemplateId) => {
+    const meta = getTemplateMeta(id);
+    setState((prev) => ({
+      ...prev,
+      templateId: id,
+      categoryLabel: meta.defaultCategoryLabel,
+      primaryColor: meta.defaultPrimary,
+      secondaryColor: meta.defaultSecondary,
+      accentColor: meta.defaultAccent,
+      photoUrl: meta.hasPhoto ? meta.defaultPhoto ?? prev.photoUrl : '',
+      photoScale: 1,
+      photoOffsetY: 0,
+    }));
+  };
+
+  const handleReset = () => {
+    setState(createInitialState(state.templateId));
+  };
+
+  const handleExport = async (format: 'png' | 'jpg' | 'svg') => {
+    setExporting(true);
+    try {
+      await exportPhotocard(svgRef.current, format, state.aspectRatio, `photocard-${state.templateId}`);
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const ratioDims = ASPECT_RATIOS[state.aspectRatio];
+
+  return (
+    <div className="flex min-h-[100dvh] flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <HeaderBar
+        aspectRatio={state.aspectRatio}
+        onAspectChange={(ratio: AspectRatio) => handleUpdate({ aspectRatio: ratio })}
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+        onReset={handleReset}
+        onQuickDownload={() => handleExport('png')}
+        exporting={exporting}
+      />
+
+      <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col lg:grid lg:grid-cols-[1fr_420px]">
+        {/* Live Preview Stage */}
+        <section className="studio-stage sticky top-16 z-20 flex flex-col items-center justify-center border-b border-slate-200 bg-slate-100/90 px-4 py-4 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/90 lg:static lg:min-h-[calc(100dvh-64px)] lg:border-b-0 lg:border-r lg:p-8">
+          <div className="mb-2 flex w-full max-w-[460px] items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span>Live Preview ({ratioDims.label})</span>
+            <span>{ratioDims.hint} px</span>
+          </div>
+
+          <div
+            className="max-h-[38dvh] w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl dark:border-slate-800 lg:max-h-[78dvh]"
+            style={{
+              maxWidth: state.aspectRatio === '16:9' ? '640px' : '420px',
+              aspectRatio: `${ratioDims.width} / ${ratioDims.height}`,
+            }}
+          >
+            <PhotocardSvg state={state} svgRef={svgRef} className="h-full w-full" />
+          </div>
+        </section>
+
+        {/* Responsive Inspector / Editor */}
+        <aside className="safe-bottom flex-1 lg:h-[calc(100dvh-64px)] lg:overflow-hidden">
+          <EditorPanel
+            state={state}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            onSelectTemplate={handleSelectTemplate}
+            onUpdate={handleUpdate}
+            onExport={handleExport}
+            exporting={exporting}
+          />
+        </aside>
+      </main>
+    </div>
+  );
+}
+
+export default App;
