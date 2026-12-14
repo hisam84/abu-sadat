@@ -208,6 +208,18 @@ export const LoginGate: React.FC<LoginGateProps> = ({
             </button>
           </form>
         </div>
+
+        <footer className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+          Developed by:{' '}
+          <a
+            href="https://hisam.beepsystems.com.bd/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-blue-600 transition hover:underline dark:text-sky-400"
+          >
+            Hisam Uddin
+          </a>
+        </footer>
       </div>
     </div>
   );
