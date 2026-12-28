@@ -161,7 +161,12 @@ if (fs.existsSync(path.join(distDir, 'index.html'))) {
   });
 }
 
-const port = Number(process.env.PORT) || 3001;
-app.listen(port, () => {
-  console.log(`[server] Photocard Studio auth server listening on port ${port}`);
-});
+export default app;
+
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun && !process.env.VERCEL) {
+  const port = Number(process.env.PORT) || 3001;
+  app.listen(port, () => {
+    console.log(`[server] Photocard Studio auth server listening on port ${port}`);
+  });
+}

@@ -135,7 +135,7 @@ export function getSessionSecret() {
   if (secret && secret.length >= 16) {
     return secret;
   }
-  if (process.env.NODE_ENV === 'production' || process.env.RENDER) {
+  if (process.env.NODE_ENV === 'production' || process.env.RENDER || process.env.VERCEL) {
     return null;
   }
   return 'dev-only-photocard-session-secret-change-in-prod';
@@ -178,7 +178,7 @@ export function loadConfiguredUsers() {
     }
   }
 
-  if (users.length === 0 && process.env.NODE_ENV !== 'production' && !process.env.RENDER) {
+  if (users.length === 0 && process.env.NODE_ENV !== 'production' && !process.env.RENDER && !process.env.VERCEL) {
     if (!cachedDevUser) {
       const generatedPass = crypto.randomBytes(9).toString('base64url');
       cachedDevUser = {
